@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Formulario - El Closet Sac</title>
+  <style>
+    body { /* Estilos generales */
+      font-family: Arial, sans-serif;/* Fuente legible */
+      background-color: #FFFFFF;/* Fondo blanco */
+      color: #333;/* Texto oscuro para buen contraste */
+      margin: 0;/* Sin margen */
+      padding: 0;/* Sin padding */
+    }
+
+    header {/* Estilos del encabezado */
+      background-color: #EF98AA;/* Color de fondo rosa */
+      text-align: center;/* Texto centrado */
+      padding: 15px 0;/* Espaciado */
+    }
+
+    nav { /* Estilos del menú de navegación */
+      display: flex; /* Usar flexbox para el menú */
+      justify-content: center; /* Centrar los enlaces */
+      flex-wrap: wrap; /* Permitir que los enlaces se envuelvan en pantallas pequeñas */
+      background-color: #EF98AA; /* Color de fondo rosa */
+    }
+
+    nav a { /* Estilos de los enlaces del menú */
+      color: white; /* Color de texto blanco */
+      text-decoration: none; /* Sin subrayado */
+      margin: 0 15px; /* Espaciado entre enlaces */
+      font-weight: bold; /* Texto en negrita */
+    }
+
+    nav a:hover { /* Efecto hover en los enlaces */
+      color: #FFD1DC; /* Color rosa claro al pasar el mouse */
+    }
+
+    .form-container { /* Contenedor del formulario */
+      max-width: 600px;   /* Ancho máximo */
+      margin: 40px auto; /* Centrado horizontal */
+      background-color: #FADADD;  /* Fondo rosa claro */
+      border: 3px solid #EF98AA; /* Borde rosa */
+      border-radius: 15px; /* Bordes redondeados */
+      padding: 30px; /* Espaciado interno */
+      box-shadow: 0 0 15px rgba(239, 152, 170, 0.3); /* Sombra suave */
+    }
+
+    h2 { /* Estilos del título del formulario */
+      text-align: center; /* Texto centrado */
+      color: #EF98AA; /* Color rosa */
+      margin-bottom: 20px; /* Espaciado inferior */
+    }
+
+    label { /* Estilos de las etiquetas */ 
+      font-weight: bold; /* Texto en negrita */
+      display: block; /* Mostrar como bloque */
+      margin: 10px 0 5px; /* Espaciado */
+    }
+
+    input, textarea { /* Estilos de los campos de entrada y área de texto */
+      width: 100%; /* Ancho completo */
+      padding: 10px; /* Espaciado interno */
+      border: 1px solid #ccc; /* Borde gris claro */
+      border-radius: 8px; /* Bordes redondeados */
+      margin-bottom: 15px; /* Espaciado inferior */ 
+    }
+
+    button { /* Estilos del botón */
+      background-color: #8B9859; /* Color verde oliva */
+      color: white; /* Texto blanco */
+      border: none; /* Sin borde */
+      padding: 12px 20px; /* Espaciado interno */
+      border-radius: 10px; /* Bordes redondeados */
+      cursor: pointer; /* Cursor de mano */
+      font-size: 1rem; /* Tamaño de fuente */
+      transition: background 0.3s ease; /* Transición suave */
+    }
+
+    button:hover { /* Efecto hover en el botón */
+      background-color: #c0caa3;  /* Color verde más claro al pasar el mouse */
+    }
+
+    footer { /* Estilos del pie de página */
+      background-color: #c0caa3;  /* Color verde claro */
+      color: white; /* Texto blanco */
+      text-align: center; /* Texto centrado */
+      padding: 40px; /* Espaciado */
+      min-height: 150px;  /* Altura mínima */
+      font-size: 1rem; /* Tamaño de fuente */
+    }
+    .footer-left, .footer-center, .footer-right {  /* Estilos de las secciones del pie de página */
+      flex: 1; /* Igual ancho */
+      text-align: center; /* Texto centrado */
+    }
+
+    .footer-left { text-align: left; } /* Alineación izquierda */
+    .footer-right { text-align: right; } /* Alineación derecha */
+
+    .footer-right img { /* Estilos de la imagen en la sección derecha */
+      max-height: 50px; /* Altura máxima */
+    }
+
+    @media (max-width: 768px) { /* Estilos para pantallas pequeñas */
+      footer {  /* Ajustes del pie de página */
+        flex-direction: column; /* Columna en lugar de fila */
+        text-align: center; /* Texto centrado */
+      }
+      .footer-left, .footer-center, .footer-right { /* Ajustes de las secciones del pie de página */
+        text-align: center; /* Texto centrado */
+        margin: 5px 0; /* Espaciado vertical */
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav><!-- Menu desplegable -->
+      <a href="index.html">Inicio</a><!-- Enlace a la página de inicio -->
+      <a href="mision-vision.html">Misión/Visión</a><!-- Enlace a la página de misión y visión -->
+      <a href="tienda.html">Tienda</a><!-- Enlace a la página de tienda -->
+      <a href="Anexo.html">Anexo</a><!-- Enlace a la página de anexo -->
+      <a href="servicio-cliente.html">Servicio al Cliente</a><!-- Enlace a la página de servicio al cliente -->
+      <a href="formulario.html">Formulario</a><!-- Enlace a la página de formulario -->
+    </nav>
+  </header>
+
+  <div class="form-container"><!-- Contenedor del formulario -->
+    <h2>Formulario de Contacto</h2>
+    <form id="formulario" action="https://formspree.io/f/meolvpjw" method="POST"><!-- Formulario de contacto -->
+      <label for="nombre">Nombre:</label><!-- Etiqueta para el campo de nombre -->
+      <input type="text" id="nombre" name="nombre" required><!-- Campo de entrada para el nombre -->
+
+      <label for="email">Correo electrónico:</label><!-- Etiqueta para el campo de correo electrónico -->
+      <input type="email" id="email" name="email" required><!-- Campo de entrada para el correo electrónico -->
+
+      <label for="mensaje">Mensaje:</label><!-- Etiqueta para el campo de mensaje -->
+      <textarea id="mensaje" name="mensaje" rows="4"></textarea><!-- Área de texto para el mensaje -->
+
+      <button type="submit">Enviar</button><!-- Botón para enviar el formulario -->
+    </form>
+  </div>
+
+  <footer><!-- Pie de página -->
+    <div class="footer-left"><!-- Sección izquierda del pie de página -->
+      <strong>El Closet SAC</strong><br><!-- Nombre de la empresa -->
+      Dueña: <strong>Karilyn De La Rosa</strong><br><!-- Nombre de la dueña -->
+      Creado por: <strong>Andree Barrundia</strong><!-- Nombre del creador -->
+    </div>
+    <div class="footer-center"><!-- Sección central del pie de página -->
+      &copy; 2025 El Closet SAC - Todos los derechos reservados <!-- Derechos de autor -->
+    </div>
+    <div class="footer-right"></div><!-- Sección derecha del pie de página -->
+  </footer>
+
+</body>
+</html>

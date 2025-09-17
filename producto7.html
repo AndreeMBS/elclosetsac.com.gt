@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Suéter de invierno | El Closet SAC</title>
+  <style>
+    body { 
+      font-family: Arial, sans-serif; 
+      background: #fff; 
+      color: #333; 
+      text-align: center; 
+      padding: 20px;
+    }
+    header {
+      background: #EF98AA;
+      padding: 15px;
+    }
+    header a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    img { 
+      max-width: 300px; 
+      border-radius: 10px; 
+      margin: 15px 0;
+    }
+    .precio { 
+      color: #EF98AA; 
+      font-size: 1.5em; 
+      margin: 10px 0; 
+    }
+    .tallas span {
+      display: inline-block;
+      border: 1px solid #EF98AA;
+      padding: 5px 10px;
+      margin: 3px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .tallas span:hover {
+      background: #EF98AA;
+      color: white;
+    }
+    button { 
+      background: #EF98AA; 
+      color: white; 
+      padding: 10px 20px; 
+      border: none; 
+      cursor: pointer; 
+      border-radius: 5px; 
+      margin-top: 15px;
+    }
+    button:hover { 
+      background: #d87d92; 
+    }
+    footer {
+      margin-top: 30px;
+      font-size: 0.9em;
+      color: #777;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="tienda.html">← Volver a la tienda</a>
+  </header>
+
+  <h1>Suéter de invierno</h1>
+  <img src="remplazo.jpeg" alt="Ropa para salidas">
+  <p class="precio">GTQ250.00</p>
+
+  <div class="tallas">
+    <strong>Tallas disponibles:</strong><br>
+    <span>S</span>
+    <span>M</span>
+    <span>L</span>
+  </div>
+
+  <p>Suéter de invierno de lana, ideal para climas fríos.</p>
+
+  <button id="agregar-carrito">Comprar</button>
+
+  <footer>
+    &copy; 2025 El Closet SAC - Todos los derechos reservados
+  </footer>
+<script>
+    // Mostrar cantidad de productos en el carrito
+    document.addEventListener("DOMContentLoaded", function() {
+      let carrito = JSON.parse(localStorage.getItem("carrito")) || [];
+      document.getElementById("contador-carrito").textContent = carrito.length;
+    });
+
+    // Selección de talla
+    let tallas = document.querySelectorAll(".tallas span");
+    let tallaSeleccionada = null;
+    tallas.forEach(talla => {
+      talla.addEventListener("click", function() {
+        tallas.forEach(t => t.classList.remove("talla-seleccionada"));
+        this.classList.add("talla-seleccionada");
+        tallaSeleccionada = this.textContent;
+      });
+    });
+
+    // Botón Comprar
+    document.getElementById("agregar-carrito").addEventListener("click", function() {
+      if (!tallaSeleccionada) {
+        alert("Por favor selecciona una talla antes de comprar.");
+        return;
+      }
+
+      let carrito = JSON.parse(localStorage.getItem("carrito")) || [];
+
+      let producto = {
+        nombre: "Suéter de invierno",
+        precio: 250,
+        talla: tallaSeleccionada,
+        cantidad: 1
+      };
+
+      carrito.push(producto);
+      localStorage.setItem("carrito", JSON.stringify(carrito));
+
+      // Actualizar contador
+      document.getElementById("contador-carrito").textContent = carrito.length;
+
+      alert("Producto añadido al carrito");
+    });
+  </script>
+</body>
+</html>

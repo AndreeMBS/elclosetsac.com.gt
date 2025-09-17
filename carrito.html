@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Carrito de Compras | El Closet SAC</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #fff;
+      color: #333;
+      padding: 20px;
+    }
+    header {
+      background: #EF98AA;
+      padding: 15px;
+      text-align: center;
+    }
+    header a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    h1 {
+      color: #a94c6d;
+      text-align: center;
+      margin: 20px 0;
+    }
+    ul {
+      list-style: none;
+      padding: 0;
+      max-width: 600px;
+      margin: auto;
+    }
+    li {
+      background: #fff;
+      border: 2px solid #EF98AA;
+      border-radius: 10px;
+      padding: 15px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 8px rgba(239, 152, 170, 0.15);
+    }
+    .precio {
+      color: #EF98AA;
+      font-weight: bold;
+    }
+    .eliminar {
+      background: #ff4d4d;
+      color: white;
+      border: none;
+      padding: 5px 10px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .eliminar:hover {
+      background: #cc0000;
+    }
+    .acciones {
+      margin-top: 20px;
+      text-align: center;
+    }
+    .acciones button {
+      background: #EF98AA;
+      color: white;
+      padding: 8px 15px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      margin: 0 5px;
+    }
+    .acciones button:hover {
+      background: #d87d92;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="tienda.html">← Volver a la tienda</a>
+  </header>
+
+  <h1>Carrito de Compras</h1>
+
+  <ul id="lista-carrito"></ul>
+
+  <div class="acciones">
+    <button id="vaciar-carrito">Vaciar Carrito</button>
+    <button id="finalizar-compra">Finalizar Compra</button>
+  </div>
+
+  <script>
+    let carrito = JSON.parse(localStorage.getItem("carrito")) || [];
+    let lista = document.getElementById("lista-carrito");
+
+    function mostrarCarrito() {
+      lista.innerHTML = "";
+      carrito.forEach((producto, index) => {
+        let li = document.createElement("li");
+        li.innerHTML = `
+          <span>${producto.nombre} - Talla: ${producto.talla} - <span class="precio">GTQ${producto.precio}</span></span>
+          <button class="eliminar" data-index="${index}">X</button>
+        `;
+        lista.appendChild(li);
+      });
+
+      // Asignar evento de eliminar a cada botón
+      document.querySelectorAll(".eliminar").forEach(boton => {
+        boton.addEventListener("click", function() {
+          let i = this.getAttribute("data-index");
+          carrito.splice(i, 1); // Quita el producto del array
+          localStorage.setItem("carrito", JSON.stringify(carrito)); // Guarda cambios
+          mostrarCarrito(); // Recarga la lista
+        });
+      });
+    }
+
+    mostrarCarrito();
+
+    // Vaciar carrito
+    document.getElementById("vaciar-carrito").addEventListener("click", () => {
+      localStorage.removeItem("carrito");
+      carrito = [];
+      mostrarCarrito();
+    });
+
+    // Finalizar compra
+    document.getElementById("finalizar-compra").addEventListener("click", () => {
+      alert("Se procederá al metodo de pago proximamente....");
+    });
+  </script>
+
+</body>
+</html>

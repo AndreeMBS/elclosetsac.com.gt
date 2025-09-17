@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Tienda | EL CLOSET SAC</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background-color: #ffffff;
+      color: #333;
+    }
+    html, body {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  }
+  main {
+  flex: 1;
+  }
+
+
+    header {
+      background-color: #EF98AA;
+      text-align: center;
+      padding: 15px 0;
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      background-color: #EF98AA;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 0 15px;
+      font-weight: bold;
+    }
+
+    nav a:hover {
+      color: #FFD1DC;
+    }
+
+    /* TÍTULO */
+    .titulo {
+      text-align: center;
+      padding: 30px 0;
+      color: #a94c6d;
+      font-size: 1.8em;
+    }
+
+    /* PRODUCTOS */
+   .galeria-productos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* 3 columnas fijas */
+  gap: 20px;
+  padding: 0 40px 30px;
+}
+
+@media (max-width: 900px) {
+  .galeria-productos {
+    grid-template-columns: repeat(2, 1fr); /* 2 columnas en pantallas medianas */
+  }
+}
+
+@media (max-width: 600px) {
+  .galeria-productos {
+    grid-template-columns: 1fr; /* 1 columna en móviles */
+  }
+}
+
+
+    .producto {
+  border: 2px solid #EF98AA;
+  border-radius: 10px;
+  padding: 10px;
+  text-align: center;
+  background-color: #fff;
+  box-shadow: 0 2px 8px rgba(239, 152, 170, 0.15);
+  transition: transform 0.2s ease;
+}
+
+.producto:hover {
+  transform: scale(1.02);
+}
+
+    .producto img {
+  width: 100%;
+  height: 200px;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+    .producto p {
+  margin-top: 10px;
+  font-weight: bold;
+  color: #EF98AA;
+  font-size: 1rem;
+}
+
+    /* BOTÓN MOSTRAR MÁS */
+    .mostrar-mas {
+      text-align: center;
+      margin: 30px 0;
+    }
+
+    .mostrar-mas button {
+      background-color: #000;
+      color: white;
+      padding: 10px 30px;
+      border: none;
+      cursor: pointer;
+    }
+
+    /* FOOTER */
+    footer {
+  background-color: #c0caa3;
+  color: white;
+  padding: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.9rem;
+}
+
+.footer-left, .footer-center, .footer-right {
+  flex: 1;
+  text-align: center;
+}
+
+.footer-left {
+  text-align: left;
+}
+
+.footer-right {
+  text-align: right;
+}
+
+.footer-right img {
+  max-height: 50px;
+}
+
+@media (max-width: 768px) {
+  footer {
+    flex-direction: column;
+    text-align: center;
+  }
+  .footer-left, .footer-center, .footer-right {
+    text-align: center;
+    margin: 5px 0;
+  }
+}
+    .hidden {
+  display: none;
+    }
+    .carrito-boton {
+  position: absolute;
+  right: 20px;
+  top: 20px;
+  background: #fff;
+  border: 2px solid #EF98AA;
+  padding: 5px 10px;
+  border-radius: 20px;
+  text-decoration: none;
+  color: #EF98AA;
+  font-weight: bold;
+}
+
+.carrito-boton:hover {
+  background: #EF98AA;
+  color: white;
+}
+
+#contador-carrito {
+  background: #EF98AA;
+  color: white;
+  padding: 2px 6px;
+  border-radius: 50%;
+  font-size: 0.8em;
+}
+  </style>
+</head>
+<body>
+
+  <header>
+  <nav>
+    <a href="index.html">Inicio</a>
+    <a href="mision-vision.html">Misión/Visión</a>
+    <a href="tienda.html">Tienda</a>
+    <a href="Anexo.html">Anexo</a>
+    <a href="servicio-cliente.html">Servicio al Cliente</a>
+    <a href="formulario.html">Formulario</a>
+
+    <a href="carrito.html" class="carrito-boton"><!--Icono de carrito para visualizar los productos seleccionados para compra-->
+      🛒 <span id="contador-carrito">0</span><!--numero que previsualiza los productos guardados en el carrito-->
+    </a>
+  </nav>
+</header>
+
+  <!-- Título -->
+  <section class="titulo">
+    <h1>Tienda</h1>
+  </section>
+
+<main>
+  <section class="galeria-productos"><!--Cada producto tiene asignada su propia pagina para poder ser visualizada de mejor manera-->
+    <div class="producto"> <a href="producto1.html"><img src="estilo.jpeg" alt="Producto 1"><p>GTQ100.00</p></a></div>
+    <div class="producto"><a href="producto2.html"><img src="imagen1.jpeg" alt="Producto 2"><p>GTQ150.00</p></a></div>
+    <div class="producto"><a href="producto3.html"><img src="imagen2.jpeg" alt="Producto 3"><p>GTQ150.00</p></a></div>
+    <div class="producto"><a href="producto4.html"><img src="imagen3.jpeg" alt="Producto 4"><p>GTQ119.00</p></a></div>
+    <div class="producto"><a href="producto5.html"><img src="imagen4.jpeg" alt="Producto 5"><p>GTQ95.00</p></a></div>
+    <div class="producto"><a href="producto6.html"><img src="imagen5.jpeg" alt="Producto 6"><p>GTQ100.00</p></a></div>
+    <div class="producto hidden"><a href="producto7.html"><img src="remplazo.jpeg" alt="Producto 7"><p>GTQ250.00</p></a></div>
+    <div class="producto hidden"><a href="producto8.html"><img src="cambio.jpeg" alt="Producto 8"><p>GTQ100.00</p></a></div>
+    <div class="producto hidden"><a href="producto9.html"><img src="imagen8.jpeg" alt="Producto 9"><p>GTQ150.00</p></a></div>
+    <div class="producto hidden"><a href="producto10.html"><img src="nuevo.jpeg" alt="Producto 10"><p>GTQ100.00</p></a></div>
+    <div class="producto hidden"><a href="producto11.html"><img src="nuevo2.jpeg" alt="Producto 11"><p>GTQ110.00</p></a></div>
+    <div class="producto hidden"><a href="producto12.html"><img src="nuevo3.jpeg" alt="Producto 12"><p>GTQ110.00</p></a></div>
+    <div class="producto hidden"><a href="producto13.html"><img src="nuevo4.jpeg" alt="Producto 13"><p>GTQ150.00</p></a></div>
+    <div class="producto hidden"><a href="producto14.html"><img src="nuevo5.jpeg" alt="Producto 14"><p>GTQ120.00</p></a></div>
+    <div class="producto hidden"><a href="producto15.html"><img src="nuevo6.jpeg" alt="Producto 15"><p>GTQ150.00</p></a></div>
+    <div class="producto hidden"><a href="producto16.html"><img src="nuevo7.jpeg" alt="Producto 16"><p>GTQ100.00</p></a></div>
+    <div class="producto hidden"><a href="producto17.html"><img src="nuevo8.jpeg" alt="Producto 17"><p>GTQ120.00</p></a></div>
+    <div class="producto hidden"><a href="producto18.html"><img src="nuevo9.jpeg" alt="Producto 18"><p>GTQ100.00</p></a></div>
+    <div class="producto hidden"><a href="producto19.html"><img src="nuevo10.jpeg" alt="Producto 19"><p>GTQ170.00</p></a></div>
+    <div class="producto hidden"><a href="producto20.html"><img src="nuevo11.jpeg" alt="Producto 20"><p>GTQ150.00</p></a></div>
+    <div class="producto hidden"><a href="producto21.html"><img src="nuevo12.jpeg" alt="Producto 21"><p>GTQ120.00</p></a></div>
+    <div class="producto hidden"><a href="producto22.html"><img src="niña1.jpeg" alt="Producto 22"><p>GTQ130.00</p></a></div>
+    <div class="producto hidden"><a href="producto23.html"><img src="niña2.jpeg" alt="Producto 23"><p>GTQ140.00</p></a></div>
+    <div class="producto hidden"><a href="producto24.html"><img src="niña3.jpeg" alt="Producto 24"><p>GTQ150.00</p></a></div>
+    <div class="producto hidden"><a href="producto25.html"><img src="niña4.jpeg" alt="Producto 25"><p>GTQ160.00</p></a></div>
+    <div class="producto hidden"><a href="producto26.html"><img src="niña5.jpeg" alt="Producto 26"><p>GTQ170.00</p></a></div>
+    <div class="producto hidden"><a href="producto27.html"><img src="niña6.jpeg" alt="Producto 27"><p>GTQ180.00</p></a></div>
+
+  </section>
+
+  <div class="mostrar-mas"><!--Este boton oculta los productos adicionales, al ser presionado se mostraran los demas productos-->
+    <button>MOSTRAR MÁS</button>
+  </div>
+  </main>
+
+
+  <footer>
+  <div class="footer-left">
+    <strong>El Closet SAC</strong><br>
+    Dueña: <strong>Karilyn De La Rosa</strong><br>
+    Creado por: <strong>Andree Barrundia</strong>
+  </div>
+  <div class="footer-center">
+    &copy; 2025 El Closet SAC - Todos los derechos reservados
+  </div>
+  <div class="footer-right">
+  </div>
+</footer>
+<script>//Este script se encarga de la funcionalidad del boton mostrar mas
+  document.querySelector('.mostrar-mas button').addEventListener('click', function () {
+    const productosOcultos = document.querySelectorAll('.producto.hidden');
+    productosOcultos.forEach(producto => producto.classList.remove('hidden'));
+    this.style.display = 'none'; 
+  
+  });//Esta parte del script se encarga de que el contador del carrito aumente por cada producto agregado
+  document.addEventListener("DOMContentLoaded", function() {
+    let carrito = JSON.parse(localStorage.getItem("carrito")) || [];
+    document.getElementById("contador-carrito").textContent = carrito.length;
+  });
+</script>
+
+</body>
+</html>
